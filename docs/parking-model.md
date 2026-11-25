@@ -151,6 +151,7 @@ A `ParkingSite` needs the following extension fields in addition to the existing
 | restrictions             | ParkingRestriction                                                    | *           | If there are multiple options, they should be understood with an logical or. If there are multiple options, they should be understood with an logical or. |
 | purpose                  | [PurposeType](#purposetype)                                           | 1           |                                                                                                                                                           |
 | capacity                 | int                                                                   | 1           |                                                                                                                                                           |
+| linear_parking_position  | [LinearParkingPosition](#linearparkingposition)                       | ?           | Where the line is located on the road                                                                                                                     |
 | capacity_min             | int                                                                   | ?           | The min capacity if there is a uncertainty of measurement                                                                                                 |
 | capacity_max             | int                                                                   | ?           | The max capacity if there is a uncertainty of measurement                                                                                                 |
 | realtime_capacity        | int                                                                   | ?           |                                                                                                                                                           |
@@ -275,6 +276,11 @@ A generic grouping of several `ParkingSite` or `ParkingSpot` objects.
 * LEFT
 * RIGHT
 * BOTH
+
+## LinearParkingPosition
+
+* ROAD_CENTER_LINE
+* PARKING_CENTER_LINE
 
 ## SideParkingType
 
