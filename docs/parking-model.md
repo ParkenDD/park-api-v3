@@ -328,10 +328,10 @@ A generic grouping of several `ParkingSite` or `ParkingSpot` objects.
 
 ## External identifier
 
-| Field | Type                                                | Cardinality | Description                                       |
-|-------|-----------------------------------------------------|-------------|---------------------------------------------------|
-| type  | [ExternalIdentifierType](#external-identifier-type) | 1           | If type is not set, all audiences are restricted. |
-| value | str                                                 | 1           |                                                   |
+| Field | Type                                                | Cardinality |
+|-------|-----------------------------------------------------|-------------|
+| type  | [ExternalIdentifierType](#external-identifier-type) | 1           |
+| value | str                                                 | 1           |        
 
 ## External identifier type
 
