@@ -55,48 +55,6 @@ A `ParkingZone` is a geographic area which defines specific properties for the w
 | abbreviation | str                                       | ?           |                                                                              |
 | color        | str (hex encoded color)                   | ?           | If color is used, e.g. at parking meters                                     |
 
-## Tariff
-
-A `Tariff` is the whole tariff system which contains one or more tariff options. `start_date_time`/`end_date_time` must not overlap. There is just one `Tariff` valid at a time. If there is any option valid for the customer, they have to take it. If the customer has multiple options, they are free to decide. If there is no valid option, parking is free. Tariffs do not overrule restrictions like `restrictions.max_stay` or `restrictions.type`.
-
-| Field           | Type                               | Cardinality | Description                                                                                                                                   |
-|-----------------|------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
-| original_uid    | str                                | 1           | Unique uid for this tariff                                                                                                                    |
-| currency        | [str(currency)](#strcurrency)      | 1           | Currency                                                                                                                                      |
-| name            | str                                | ?           | A name for this tariff                                                                                                                        |
-| tax_rate        | [str (decimal(5, 4))](#strdecimal) | 1           | As fragment, 19 % is represented as `0.19`                                                                                                    |
-| min_price       | [str (decimal)](#strdecimal)       | ?           | Gross value. Min price which is charged anyway.                                                                                               |
-| max_price       | [str (decimal)](#strdecimal)       | ?           | Gross value. Max price which is charged anyway.                                                                                               |
-| start_date_time | [str (date-time)](#strdate-time)   | ?           | When the tariff gets valid                                                                                                                    |
-| end_date_time   | [str (date-time)](#strdate-time)   | ?           | When the tariff gets invalid                                                                                                                  |
-| updated_at      | [str (date-time)](#strdate-time)   | 1           | Last update                                                                                                                                   |
-| options         | [TariffOption](#tariffoption)      | +           | Different tariff options. The customer must take one option which is valid for them. If there is no option for the customer, parking is free. |
-
-## TariffOption
-
-`TariffOption`s are not additive, this means that the customer can choose any valid option they want. If there are no valid options, parking is free.
-
-| Field             | Type                                | Cardinality | Description                                                                                                                                                                |
-|-------------------|-------------------------------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| components        | [TariffComponent](#tariffcomponent) | +           | All valid TariffComponents apply.                                                                                                                                          |
-| valid_start_time  | [str (time)](#strtime)              | ?           | Local time when the option gets valid. Has to be set together with `valid_end_time`. If neither are set, the option is valid for all day. `24:00` is an allowed value.     |
-| valid_end_time    | [str (time)](#strtime)              | ?           | Local time when the option gets invalid. Has to be set together with `valid_start_time`. If neither are set, the option is valid for all day. `24:00` is an allowed value. |
-| valid_day_of_week | [Weekday](#weekday)                 | *           | Ability to set the weekdays when this tariff is valid. If no weekday is set, it’s valid for all weekdays.                                                                  |
-| valid_audience    | [ParkingAudience](#parkingaudience) | *           | List of audiences for which this option is valid. If no audience is set, it’s valid for all audiences.                                                                     |
-| description       | str                                 | ?           |                                                                                                                                                                            |
-
-## TariffComponent
-
-TariffComponent are additive, this means all TariffComponent applies if they are valid.
-
-| Field        | Type                                        | Cardinality | Description                                                                                                                       |
-|--------------|---------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------|
-| type         | [TariffComponentType](#tariffcomponenttype) | 1           |                                                                                                                                   |
-| price        | [str (decimal)](#strdecimal)                | 1           | Gross price, per `step_size` unit if type is `TIME`                                                                               |
-| step_size    | [str (duration)](#strduration)              | ?           | Step size: as soon as the time enters this amount of time, the `price` is charged. Required if type is `TIME` and price is not 0. |
-| min_duration | [str (duration)](#strduration)              | ?           | Min duration for this component, just for type `TIME`.                                                                            |
-| max_duration | [str (duration)](#strduration)              | ?           | Max duration for this component, just for type `TIME`.                                                                            |
-
 ## ParkingSite
 
 `ParkingSite` represents a location where multiple parking spaces are located as a defined area or building. Every
@@ -214,6 +172,49 @@ A generic grouping of several `ParkingSite` or `ParkingSpot` objects.
 | created_at   | [str (date-time)](#strdate-time) | 1           | Creation date in ParkAPI Service database, cannot be set by clients.       |
 | modified_at  | [str (date-time)](#strdate-time) | 1           | Last modified value in ParkAPI Service database, cannot be set by clients. |
 | original_uid | str                              | 1           | Unique Identifier in original system.                                      |
+
+## Tariff
+
+A `Tariff` is the whole tariff system which contains one or more tariff options. `start_date_time`/`end_date_time` must not overlap. There is just one `Tariff` valid at a time. If there is any option valid for the customer, they have to take it. If the customer has multiple options, they are free to decide. If there is no valid option, parking is free. Tariffs do not overrule restrictions like `restrictions.max_stay` or `restrictions.type`.
+
+| Field           | Type                               | Cardinality | Description                                                                                                                                   |
+|-----------------|------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| original_uid    | str                                | 1           | Unique uid for this tariff                                                                                                                    |
+| currency        | [str(currency)](#strcurrency)      | 1           | Currency                                                                                                                                      |
+| name            | str                                | ?           | A name for this tariff                                                                                                                        |
+| tax_rate        | [str (decimal(5, 4))](#strdecimal) | 1           | As fragment, 19 % is represented as `0.19`                                                                                                    |
+| min_price       | [str (decimal)](#strdecimal)       | ?           | Gross value. Min price which is charged anyway.                                                                                               |
+| max_price       | [str (decimal)](#strdecimal)       | ?           | Gross value. Max price which is charged anyway.                                                                                               |
+| start_date_time | [str (date-time)](#strdate-time)   | ?           | When the tariff gets valid                                                                                                                    |
+| end_date_time   | [str (date-time)](#strdate-time)   | ?           | When the tariff gets invalid                                                                                                                  |
+| updated_at      | [str (date-time)](#strdate-time)   | 1           | Last update                                                                                                                                   |
+| options         | [TariffOption](#tariffoption)      | +           | Different tariff options. The customer must take one option which is valid for them. If there is no option for the customer, parking is free. |
+
+
+## TariffOption
+
+`TariffOption`s are not additive, this means that the customer can choose any valid option they want. If there are no valid options, parking is free.
+
+| Field             | Type                                | Cardinality | Description                                                                                                                                                                |
+|-------------------|-------------------------------------|-------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| components        | [TariffComponent](#tariffcomponent) | +           | All valid TariffComponents apply.                                                                                                                                          |
+| valid_start_time  | [str (time)](#strtime)              | ?           | Local time when the option gets valid. Has to be set together with `valid_end_time`. If neither are set, the option is valid for all day. `24:00` is an allowed value.     |
+| valid_end_time    | [str (time)](#strtime)              | ?           | Local time when the option gets invalid. Has to be set together with `valid_start_time`. If neither are set, the option is valid for all day. `24:00` is an allowed value. |
+| valid_day_of_week | [Weekday](#weekday)                 | *           | Ability to set the weekdays when this tariff is valid. If no weekday is set, it’s valid for all weekdays.                                                                  |
+| valid_audience    | [ParkingAudience](#parkingaudience) | *           | List of audiences for which this option is valid. If no audience is set, it’s valid for all audiences.                                                                     |
+| description       | str                                 | ?           |                                                                                                                                                                            |
+
+## TariffComponent
+
+TariffComponent are additive, this means all TariffComponent applies if they are valid.
+
+| Field        | Type                                        | Cardinality | Description                                                                                                                       |
+|--------------|---------------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------|
+| type         | [TariffComponentType](#tariffcomponenttype) | 1           |                                                                                                                                   |
+| price        | [str (decimal)](#strdecimal)                | 1           | Gross price, per `step_size` unit if type is `TIME`                                                                               |
+| step_size    | [str (duration)](#strduration)              | ?           | Step size: as soon as the time enters this amount of time, the `price` is charged. Required if type is `TIME` and price is not 0. |
+| min_duration | [str (duration)](#strduration)              | ?           | Min duration for this component, just for type `TIME`.                                                                            |
+| max_duration | [str (duration)](#strduration)              | ?           | Max duration for this component, just for type `TIME`.                                                                            |
 
 ## PurposeType
 
