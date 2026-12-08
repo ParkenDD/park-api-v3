@@ -3,23 +3,23 @@
 Single parking sites and on street parking are an extension to ParkAPI parking sites.
 
 ```mermaid
-erDiagram
-    Source ||--o{ ParkingSite : provides
-    Source ||--o{ ParkingSiteGroup : provides
-    Source ||--o{ ParkingSpot : provides
-    Source ||--o{ ParkingZone : provides
-    ParkingZone }o--o{ ParkingSite : includes
-    ParkingSiteGroup ||--o{ ParkingSite : groups
-    ParkingSite ||--o{ ParkingSpot : contains
-    ParkingSiteGroup ||--o{ ParkingSpot : groups
-    ParkingZone }o--o{ Tariff : has
-    ParkingSite }o--o{ Tariff : has
-    ParkingSpot }o--o{ Tariff : has
-    Tariff ||--o{ TariffOption : has
-    TariffOption ||--o{ TariffComponent : has
-    ParkingZone }o--o{ ParkingRestriction : has
-    ParkingSite }o--o{ ParkingRestriction : has
-    ParkingSpot }o--o{ ParkingRestriction : has
+classDiagram
+    Source "1" *-- "0..*" ParkingSite : aggregates
+    Source "1" *-- "0..*" ParkingSiteGroup : aggregates
+    Source "1" *-- "0..*" ParkingSpot : aggregates
+    Source "1" *-- "0..*" ParkingZone : aggregates
+    ParkingZone "0..*" -- "0..*" ParkingSite : includes
+    ParkingSiteGroup "0..1" o-- "0..*" ParkingSite : groups
+    ParkingSite "0..1" o-- "0..*" ParkingSpot : contains
+    ParkingSiteGroup "0..1" o-- "0..*" ParkingSpot : groups
+    ParkingZone "0..*" -- "0..*" Tariff : has
+    ParkingSite "0..*" -- "0..*" Tariff : has
+    ParkingSpot "0..*" -- "0..*" Tariff : has
+    Tariff "1" *-- "0..*" TariffOption : contains
+    TariffOption "1" *-- "0..*" TariffComponent : contains
+    ParkingZone "0..*" -- "0..*" ParkingRestriction : has
+    ParkingSite "0..*" -- "0..*" ParkingRestriction : has
+    ParkingSpot "0..*" -- "0..*" ParkingRestriction : has
 ```
 
 ## Source
