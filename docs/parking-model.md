@@ -3,23 +3,23 @@
 Single parking sites and on street parking are an extension to ParkAPI parking sites.
 
 ```mermaid
-flowchart TD
-    Source -- 1:n --- ParkingSite
-    Source -- 1:n --- ParkingSiteGroup
-    Source -- 1:n --- ParkingSpot
-    Source -- 1:n --- ParkingZone
-    ParkingZone -- n:m --- ParkingSite
-    ParkingSiteGroup -- 1:n --- ParkingSite
-    ParkingSite -- 1:n --- ParkingSpot
-    ParkingSiteGroup -- 1:n --- ParkingSpot
-    ParkingZone -- n:m --- Tariff
-    ParkingSite -- n:m --- Tariff
-    ParkingSpot -- n:m --- Tariff
-    Tariff -- 1:n --- TariffOption
-    TariffOption -- 1:n --- TariffComponent
-    ParkingZone -- n:m --- ParkingRestriction
-    ParkingSite -- n:m --- ParkingRestriction
-    ParkingSpot -- n:m --- ParkingRestriction
+erDiagram
+    Source ||--o{ ParkingSite : provides
+    Source ||--o{ ParkingSiteGroup : provides
+    Source ||--o{ ParkingSpot : provides
+    Source ||--o{ ParkingZone : provides
+    ParkingZone }o--o{ ParkingSite : includes
+    ParkingSiteGroup ||--o{ ParkingSite : groups
+    ParkingSite ||--o{ ParkingSpot : contains
+    ParkingSiteGroup ||--o{ ParkingSpot : groups
+    ParkingZone }o--o{ Tariff : has
+    ParkingSite }o--o{ Tariff : has
+    ParkingSpot }o--o{ Tariff : has
+    Tariff ||--o{ TariffOption : has
+    TariffOption ||--o{ TariffComponent : has
+    ParkingZone }o--o{ ParkingRestriction : has
+    ParkingSite }o--o{ ParkingRestriction : has
+    ParkingSpot }o--o{ ParkingRestriction : has
 ```
 
 ## Source
