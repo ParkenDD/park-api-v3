@@ -116,7 +116,7 @@ A `ParkingSite` needs the following extension fields in addition to the existing
 | realtime_free_capacity   | int                                                                   | ?           |                                                                                                                                                           |
 | side_parking_type        | [SideParkingType](#sideparkingtype)                                   | ?           | How the car is parked                                                                                                                                     |
 | orientation              | [ParkingOrientation](#parkingorientation)                             | ?           | How the car is parked in relation to driving direction                                                                                                    |
-| side                     | [LinearParkingSiteSideType](#linearparkingsitesidetype)               | ?           |                                                                                                                                                           |
+| side                     | [ParkingSiteSide](#parkingsiteside)                                   | ?           |                                                                                                                                                           |
 | external_identifiers     | [ExternalIdentifier](#external-identifier)                            | *           |                                                                                                                                                           |
 | tags                     | str                                                                   | *           |                                                                                                                                                           |
 
@@ -271,7 +271,7 @@ TariffComponent are additive, this means all TariffComponent applies if they are
 * SATURDAY
 * SUNDAY
 
-## LinearParkingSiteSideType
+## ParkingSiteSide
 
 * LEFT
 * RIGHT
