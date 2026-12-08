@@ -190,7 +190,6 @@ A `Tariff` is the whole tariff system which contains one or more tariff options.
 | updated_at      | [str (date-time)](#strdate-time)   | 1           | Last update                                                                                                                                   |
 | options         | [TariffOption](#tariffoption)      | +           | Different tariff options. The customer must take one option which is valid for them. If there is no option for the customer, parking is free. |
 
-
 ## TariffOption
 
 `TariffOption`s are not additive, this means that the customer can choose any valid option they want. If there are no valid options, parking is free.
@@ -332,7 +331,7 @@ TariffComponent are additive, this means all TariffComponent applies if they are
 | Field | Type                                                | Cardinality |
 |-------|-----------------------------------------------------|-------------|
 | type  | [ExternalIdentifierType](#external-identifier-type) | 1           |
-| value | str                                                 | 1           |        
+| value | str                                                 | 1           |
 
 ## External identifier type
 
