@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.55.0
+
+Released 2026-12-13
+
+### Features
+
+* [ParkAPI Sources: more DATEX II converters via Mobilithek](https://github.com/ParkenDD/parkapi-sources-v3/pull/462)
+* [ParkAPI Sources: new Konstanz disabled converter](https://github.com/ParkenDD/parkapi-sources-v3/pull/461)
+* [ParkAPI Sources: Freiburg parking spot type](https://github.com/ParkenDD/parkapi-sources-v3/pull/471)
+* [ParkAPI Sources: new DATEX II data sources](https://github.com/ParkenDD/parkapi-sources-v3/pull/472)
+* [ParkAPI Sources: Esslingen adaptions](https://github.com/ParkenDD/parkapi-sources-v3/pull/469)
+
+
+### Fixes
+
+* [ParkAPI Sources: Ubuntu 26.04 support with platform-independent coordinate rounding](https://github.com/ParkenDD/parkapi-sources-v3/pull/473)
+
+
+### Maintenance
+
+* [ParkAPI Sources: Contipark mapping](https://github.com/ParkenDD/parkapi-sources-v3/pull/466)
+* [Dependency updates](https://github.com/ParkenDD/park-api-v3/pull/455)
+
+
 ## 0.54.0
 
 Released 2026-10-26
